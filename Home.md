@@ -9,7 +9,7 @@ Il diagramma dei pacchetti fornisce una visione d'insieme dell'organizzazione de
 evidenziando la suddivisione in moduli distinti.
 ![pkg](https://github.com/user-attachments/assets/dae05662-033a-4cfd-b7e5-81ad0c4d4fed)
 
-# Deployment Diagram
+## Deployment Diagram
 
 Attraverso l'attività di refactoring e l'implementazione di una maggiore modularità, l'architettura del sistema risulterà significativamente semplificata. L'integrazione tra il Task T5 (responsabile della gestione dell'avvio delle partite e della selezione dei parametri di gioco) e il Task T6 (che si occupa della logica dell'editor di test) permetterà di unificare questi due flussi operativi in una struttura coerente e più facile da gestire.
 
