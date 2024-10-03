@@ -1,2 +1,33 @@
+## Class Diagram:Game
+
+![Game](https://github.com/user-attachments/assets/71176e5c-bbfc-4202-8f17-0a49f2252693)
+
+1.  **GameController** è un controller REST che gestisce tutte le interazioni legate alla logica di gioco e all'editor. Essa espone vari endpoint 
+    per gestire le partite attive e le relative operazioni.Mantiene una mappa dei giochi attivi, identificati dall'ID del giocatore. Utilizza 
+    un'istanza di ServiceManager per effettuare chiamate ai servizi e ottenere i dati necessari per la logica di gioco. 
+    Tra le varie API disponibili:
+
+     •  _StartGame_: Avvia una nuova partita se non ne esiste già una.
+
+     •  _GetGame_  : Restituisce i giochi attivi.
+
+     •  _Runner_   : Gestisce l'esecuzione di un turno, raccoglie i punteggi dell'utente e del robot, calcola la copertura del codice e aggiorna 
+                     lo stato della partita.
+
+2.  **GameLogic** è una classe astratta che definisce la struttura per la logica del gioco. Essa gestisce gli aspetti comuni delle varie logiche 
+    di gioco, come la creazione e la terminazione di giochi, round e turni. Include informazioni sul giocatore, sulla classe da testare 
+    (ClasseUT), sul tipo di robot e sulla difficoltà. Definisce metodi che devono essere implementati nelle classi derivate, come _playTurn_, 
+    _isGameEnd_ e _GetScore_. Inoltre, offre implementazioni comuni per la creazione di giochi, turni e round, utilizzando ServiceManager per 
+    interagire con i servizi.
 
 
+3. **TurnBasedGameLogic** estende GameLogic e implementa la logica di gioco specifica per i giochi basati su turni. Essa gestisce l'esecuzione 
+   dei turni e la transizione tra gli stati del gioco.Conserva lo stato attuale del gioco e il numero di turni giocati. 
+   Implementa i seguenti metodi:
+
+   •  _playTurn_ : Gestisce l'azione di un turno, creando un nuovo turno, aggiornando i punteggi e verificando se il gioco è terminato.
+   
+   • _isGameEnd_: Controlla se il gioco è finito esaminando lo stato corrente.
+
+   • _GetScore(coverege)_ : Calcola il punteggio in base alla copertura del codice e al numero di turni giocati, applicando una penalità per 
+     ogni turno aggiuntivo.
