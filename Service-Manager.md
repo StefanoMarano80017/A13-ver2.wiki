@@ -15,10 +15,10 @@ L'obiettivo principale di ServiceManager è migliorare la scalabilità e la fles
 ![CD_Interface](https://github.com/user-attachments/assets/df0e844e-8126-43b7-91fd-7d012ec61ea5)
 
 1. **BaseService:** è un'implementazione astratta che funge da base per i servizi che comunicano con API REST. Essa fornisce un'infrastruttura comune per le operazioni sui servizi e la gestione delle chiamate HTTP.
-Ruolo e Funzionamento: Offre la possibilità di registrare le azioni disponibili per il servizio tramite il metodo _registerAction()_. Per gestire le richieste, implementa il metodo _handleRequest()_, che verifica l'esistenza dell'azione richiesta ed esegue la relativa operazione. Comprende metodi per effettuare chiamate HTTP di tipo GET, POST, PUT e DELETE (chiamate REST), occupandosi sia della costruzione degli URI che dell'elaborazione delle risposte. Inoltre, gestisce le eccezioni che possono sorgere durante le chiamate REST, fornendo messaggi di errore chiari e comprensibili.
+Ruolo e Funzionamento: Offre la possibilità di registrare le azioni disponibili per il servizio tramite il metodo registerAction(). Per gestire le richieste, implementa il metodo handleRequest(), che verifica l'esistenza dell'azione richiesta ed esegue la relativa operazione. Comprende metodi per effettuare chiamate HTTP di tipo GET, POST, PUT e DELETE (chiamate REST), occupandosi sia della costruzione degli URI che dell'elaborazione delle risposte. Inoltre, gestisce le eccezioni che possono sorgere durante le chiamate REST, fornendo messaggi di errore chiari e comprensibili.
 
 
-2. **ServiceActionDefinition:** rappresenta un'azione che può essere eseguita da un servizio. Essa incapsula una funzione e le specifiche sui parametri da utilizzare. Include una funzione di tipo _Function<Object[], Object>_, che definisce l'azione da eseguire. Implementa un metodo execute() che valida i parametri forniti e li esegue, sollevando eccezioni nel caso in cui i parametri non siano conformi ai tipi attesi.
+2. **ServiceActionDefinition:** rappresenta un'azione che può essere eseguita da un servizio. Essa incapsula una funzione e le specifiche sui parametri da utilizzare. Include una funzione di tipo Function<Object[], Object>, che definisce l'azione da eseguire. Implementa un metodo execute() che valida i parametri forniti e li esegue, sollevando eccezioni nel caso in cui i parametri non siano conformi ai tipi attesi.
 
 3. **ServiceInterface:** è un interfaccia che  deve essere implementata da tutti i servizi nel sistema. Essa fornisce un contratto per la gestione delle richieste. Definisce un metodo handleRequest() per gestire le richieste, accettando il nome dell'azione e i parametri necessari.
 
@@ -33,5 +33,97 @@ Ruolo e Funzionamento: Offre la possibilità di registrare le azioni disponibili
 8. **T7Service:**  estende BaseService e interagisce con un'API per compilare codice e analizzare la copertura del codice. Implementa l'azione CompileCoverage, che invia una richiesta POST al server contenente i dettagli del codice da compilare e analizzare.
 
 9. **T23Service:** estende BaseService e gestisce l'autenticazione degli utenti e l'accesso agli utenti registrati.
+
+## Caso d'Uso: Registrazione di una nuova azione
+
+Per aggiungere una nuova azione, bisogna lavorare all'interno di una classe di servizio che estende BaseService. Se esiste già una classe che rappresenta il servizio, puoi aggiungere l'azione a quella classe; in caso contrario, dovrai creare una nuova classe di servizio.
+
+Supponiamo di voler aggiungere una nuova azione generica chiamata "newAction" al servizio T1Service. Di sotto viene riportato un esempio pratico:
+Ovviamente non esiste un pattern fisso ed è possibile implementare un qualsiasi metodo.
+
+```
+private String performNewAction(String param1, int param2) {
+   return "Azione eseguita con " + param1 + " e " + param2;
+    }
+```
+
+All'interno del costruttore della classe di servizio, usa il metodo registerAction() per registrare la nuova azione. L'azione è definita tramite un'istanza di ServiceActionDefinition.
+La prima chiamata "params" rappresenta la firma della funzione.
+Il secondo rigo rappresenta il numero e il tipo dei parametri.
+
+```
+registerAction("newAction", new ServiceActionDefinition(
+    params -> performNewAction((String) params[0], (Integer) params[1]),
+    String.class, Integer.class
+));
+```
+
+
+Ora che l'azione è stata registrata e implementata, puoi richiamarla tramite il ServiceManager usando il nome del servizio e il nome dell'azione.
+
+```
+Object result = serviceManager.handleRequest("T1", "newAction", "testParam", 00);
+System.out.println(result);
+```
+In questo caso, il ServiceManager esegue la nuova azione "newAction" registrata nel servizio T1Service con i relativi parametri.
+
+E' possibile anche creare un metodo nullo, senza parametri. In questo caso il registeraction() diventerà:
+
+```
+        registerAction("newAction", new ServiceActionDefinition(
+                params -> newAction() //Metodo senza argomenti
+        ));
+```
+
+## Caso d'Uso: Registrazione di un nuovo servizio
+
+Per creare un nuovo servizio, lo sviluppatore deve definire una nuova classe che deriva BaseService, per poi registrarla all'interno di ServiceManger.
+
+Metodo di creazione del servizio:
+
+```
+    private <T extends ServiceInterface> T createService(Class<T> serviceClass, RestTemplate restTemplate) {
+        try {
+            T service = serviceClass.getDeclaredConstructor(RestTemplate.class).newInstance(restTemplate);
+            logger.logMessagge("ServiceCreation", serviceClass.getSimpleName());
+            return service;
+        } catch (NoSuchMethodException | InstantiationException | IllegalAccessException | InvocationTargetException e) {
+            logger.logMessagge("Errore nella creazione del servizio: " + serviceClass.getName(), e);
+            throw new RuntimeException("Impossibile creare l'istanza del servizio: " + serviceClass.getName(), e);
+        }
+    }
+```
+
+Metodo per registrare il servizio:
+
+```
+    private <T extends ServiceInterface> void registerService(String serviceName, Class<T> serviceClass, RestTemplate restTemplate) {
+        if (!ServiceInterface.class.isAssignableFrom(serviceClass)) {
+            throw new IllegalArgumentException("La classe: " + serviceName + " deve implementare la ServiceInterface");
+        }
+        //creo il servizio da registrare nel manager
+        T service = createService(serviceClass, restTemplate);
+        if (service != null) {
+            services.put(serviceName, service);
+        } else {
+            throw new IllegalArgumentException("Errore nell'instanziare il servizio: " + serviceName + "è nullo");
+        }
+    }
+```
+
+Come dovrà essere aggiornato il metodo ServiceManager:
+
+```
+   public ServiceManager(RestTemplate restTemplate) {
+        this.logger = new ServiceManagerLogger();
+        // Registrazione dinamica dei servizi
+        registerService("T1", T1Service.class, restTemplate);
+        registerService("T23", T23Service.class, restTemplate);
+        registerService("T4", T4Service.class, restTemplate);
+        registerService("T7", T7Service.class, restTemplate);
+       
+        registerService("NewService", NewService.class, restTemplate);
+    }
+```
 
 
