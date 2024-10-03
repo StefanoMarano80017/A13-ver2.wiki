@@ -1,7 +1,7 @@
 Introduzione a **ServiceManager**
 ServiceManager è una componente fondamentale del nostro progetto, progettato per semplificare e ottimizzare la gestione delle chiamate ai servizi REST in un'applicazione Java Spring. Questo strumento permette di aggregare e orchestrare richieste verso vari endpoint, facilitando l'integrazione e la comunicazione tra diversi microservizi.
 
-Caratteristiche Principali
+## Caratteristiche Principali
 * Gestione Unificata dei Servizi: ServiceManager offre un'interfaccia comune per l'accesso a diversi servizi, riducendo la complessità del codice e migliorando la manutenzione.
 Utilizzo di RestTemplate: Sfrutta RestTemplate per eseguire operazioni HTTP, garantendo efficienza e coerenza nelle comunicazioni di rete.
 * Supporto per Metodi Generici: Permette la creazione di metodi generici per gestire vari tipi di richieste e risposte, inclusi payload complessi e headers personalizzati.
@@ -36,10 +36,8 @@ Ruolo e Funzionamento: Offre la possibilità di registrare le azioni disponibili
 
 ## Caso d'Uso: Registrazione di una nuova azione
 
-Per aggiungere una nuova azione, bisogna lavorare all'interno di una classe di servizio che estende BaseService. Se esiste già una classe che rappresenta il servizio, puoi aggiungere l'azione a quella classe; in caso contrario, dovrai creare una nuova classe di servizio.
-
-Supponiamo di voler aggiungere una nuova azione generica chiamata "newAction" al servizio T1Service. Di sotto viene riportato un esempio pratico:
-Ovviamente non esiste un pattern fisso ed è possibile implementare un qualsiasi metodo.
+Per aggiungere una nuova azione, è necessario operare all'interno di una classe di servizio che estende **BaseService**. Se una classe per il servizio esiste già, è possibile inserirvi la nuova azione; altrimenti, sarà necessario creare una nuova classe di servizio.
+Ad esempio, supponiamo di voler aggiungere una nuova azione generica chiamata _"newAction"_ al servizio **T1Service**. Di seguito è riportato un esempio pratico. Naturalmente, non esiste un pattern fisso, quindi è possibile implementare il metodo nel modo più appropriato.
 
 ```
 private String performNewAction(String param1, int param2) {
@@ -47,9 +45,7 @@ private String performNewAction(String param1, int param2) {
     }
 ```
 
-All'interno del costruttore della classe di servizio, usa il metodo registerAction() per registrare la nuova azione. L'azione è definita tramite un'istanza di ServiceActionDefinition.
-La prima chiamata "params" rappresenta la firma della funzione.
-Il secondo rigo rappresenta il numero e il tipo dei parametri.
+Nel costruttore della classe di servizio, utilizza il metodo _registerAction()_ per registrare la nuova azione. L'azione viene definita tramite un'istanza di **ServiceActionDefinition**. La prima chiamata a _"params"_ specifica la firma della funzione, mentre la seconda indica il numero e il tipo di parametri richiesti.
 
 ```
 registerAction("newAction", new ServiceActionDefinition(
@@ -59,15 +55,14 @@ registerAction("newAction", new ServiceActionDefinition(
 ```
 
 
-Ora che l'azione è stata registrata e implementata, puoi richiamarla tramite il ServiceManager usando il nome del servizio e il nome dell'azione.
+Una volta che l'azione è stata registrata e implementata, puoi invocarla attraverso il **ServiceManager**, specificando il nome del servizio e quello dell'azione.
 
 ```
 Object result = serviceManager.handleRequest("T1", "newAction", "testParam", 00);
 System.out.println(result);
 ```
-In questo caso, il ServiceManager esegue la nuova azione "newAction" registrata nel servizio T1Service con i relativi parametri.
+In questo esempio, il ServiceManager esegue la nuova azione _"newAction"_, registrata all'interno del servizio T1Service, utilizzando i parametri forniti.È anche possibile creare un'azione senza parametri. In tal caso, il metodo **registerAction()** sarà strutturato nel seguente modo:
 
-E' possibile anche creare un metodo nullo, senza parametri. In questo caso il registeraction() diventerà:
 
 ```
         registerAction("newAction", new ServiceActionDefinition(
@@ -77,9 +72,10 @@ E' possibile anche creare un metodo nullo, senza parametri. In questo caso il re
 
 ## Caso d'Uso: Registrazione di un nuovo servizio
 
-Per creare un nuovo servizio, lo sviluppatore deve definire una nuova classe che deriva BaseService, per poi registrarla all'interno di ServiceManger.
+Per creare un nuovo servizio, lo sviluppatore deve definire una nuova classe che deriva **BaseService**, per poi registrarla all'interno di **ServiceManger**.
 
-Metodo di creazione del servizio:
+
+### Metodo di creazione del servizio:
 
 ```
     private <T extends ServiceInterface> T createService(Class<T> serviceClass, RestTemplate restTemplate) {
@@ -94,7 +90,7 @@ Metodo di creazione del servizio:
     }
 ```
 
-Metodo per registrare il servizio:
+###  Metodo per registrare il servizio:
 
 ```
     private <T extends ServiceInterface> void registerService(String serviceName, Class<T> serviceClass, RestTemplate restTemplate) {
@@ -111,7 +107,7 @@ Metodo per registrare il servizio:
     }
 ```
 
-Come dovrà essere aggiornato il metodo ServiceManager:
+### Come dovrà essere aggiornato il metodo ServiceManager:
 
 ```
    public ServiceManager(RestTemplate restTemplate) {
