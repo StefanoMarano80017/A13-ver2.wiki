@@ -38,3 +38,5 @@ Il principale obiettivo di **GameController** è quello di gestire il ciclo di v
 
    • _GetScore(coverege)_ : Calcola il punteggio in base alla copertura del codice e al numero di turni giocati, applicando una penalità per 
      ogni turno aggiuntivo.
+
+
