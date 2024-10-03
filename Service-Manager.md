@@ -74,39 +74,6 @@ In questo esempio, il ServiceManager esegue la nuova azione _"newAction"_, regis
 
 Per creare un nuovo servizio, lo sviluppatore deve definire una nuova classe che deriva **BaseService**, per poi registrarla all'interno di **ServiceManger**.
 
-
-### Metodo di creazione del servizio:
-
-```
-    private <T extends ServiceInterface> T createService(Class<T> serviceClass, RestTemplate restTemplate) {
-        try {
-            T service = serviceClass.getDeclaredConstructor(RestTemplate.class).newInstance(restTemplate);
-            logger.logMessagge("ServiceCreation", serviceClass.getSimpleName());
-            return service;
-        } catch (NoSuchMethodException | InstantiationException | IllegalAccessException | InvocationTargetException e) {
-            logger.logMessagge("Errore nella creazione del servizio: " + serviceClass.getName(), e);
-            throw new RuntimeException("Impossibile creare l'istanza del servizio: " + serviceClass.getName(), e);
-        }
-    }
-```
-
-###  Metodo per registrare il servizio:
-
-```
-    private <T extends ServiceInterface> void registerService(String serviceName, Class<T> serviceClass, RestTemplate restTemplate) {
-        if (!ServiceInterface.class.isAssignableFrom(serviceClass)) {
-            throw new IllegalArgumentException("La classe: " + serviceName + " deve implementare la ServiceInterface");
-        }
-        //creo il servizio da registrare nel manager
-        T service = createService(serviceClass, restTemplate);
-        if (service != null) {
-            services.put(serviceName, service);
-        } else {
-            throw new IllegalArgumentException("Errore nell'instanziare il servizio: " + serviceName + "è nullo");
-        }
-    }
-```
-
 ### Come dovrà essere aggiornato il metodo ServiceManager:
 
 ```
@@ -121,5 +88,6 @@ Per creare un nuovo servizio, lo sviluppatore deve definire una nuova classe che
         registerService("NewService", NewService.class, restTemplate);
     }
 ```
+**Note:** RestTemplate è una classe fornita da Spring che facilita la comunicazione con servizi web esterni, consentendo di effettuare chiamate HTTP come GET, POST, PUT, DELETE. È un client HTTP che gestisce in modo semplificato la comunicazione tra applicazioni, rendendo facile interagire con API RESTful.
 
 
