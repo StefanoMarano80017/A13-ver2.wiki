@@ -38,3 +38,14 @@ L'obiettivo principale di PageBuilder è fornire un framework robusto e scalabil
       autorizzazioni necessarie. In caso di autenticazione fallita, il componente restituisce un codice di errore specifico (come Auth_error), 
       che può essere utilizzato per reindirizzare l'utente a una pagina di login.
 
+# Caso di Studio: Gestione degli errori page component logic
+Per la gestione degli errori, è implementato un sistema centralizzato basato su una mappa che collega i codici di errore a pagine di destinazione specifiche. Questo permette una gestione unificata degli errori, come quelli relativi all'autenticazione o alla mancanza di dati.
+La gestione degli errori nel sistema è implementata attraverso la funzione setStandardErrorPage(), la quale stabilisce il comportamento predefinito in caso di errori.
+
+**// Qui setto il comportamento standard agli errori**  
+```
+private void setStandardErrorPage() {
+    errorPageMap.put("Auth_error", "redirect:/login");
+    errorPageMap.put("default", "redirect:/error");
+}
+```
