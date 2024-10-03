@@ -39,4 +39,17 @@ Il principale obiettivo di **GameController** è quello di gestire il ciclo di v
    • _GetScore(coverege)_ : Calcola il punteggio in base alla copertura del codice e al numero di turni giocati, applicando una penalità per 
      ogni turno aggiuntivo.
 
+## Caso d'Uso: Creazione di una Nuova Modalità di Gioco
+
+Il sistema utilizza una classe astratta, GameLogic, come base per la gestione della logica di gioco. Per creare una nuova modalità di gioco, è necessario derivare una nuova classe da GameLogic e implementare i tre metodi astratti: playTurn(), isGameEnd(), e GetScore() e il metodo CreateGame().
+
+1. **Creare una Nuova Classe che Estende GameLogic**
+Il primo passo è creare una nuova classe che estenda GameLogic. Questa classe rappresenterà la nuova modalità di gioco
+
+2. **Implementare il Metodo playTurn()**
+Il metodo playTurn() è responsabile della logica che si verifica ogni volta che viene giocato un turno. Può includere la creazione di nuovi turni, la raccolta di punteggi, e la transizione tra gli stati del gioco.
+
+3. **Implementare il Metodo isGameEnd()**
+Il metodo isGameEnd() deve restituire un valore booleano che indica se il gioco è terminato. Questo viene determinato in base alla logica della modalità di gioco.
+
 
