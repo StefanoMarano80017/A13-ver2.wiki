@@ -62,13 +62,14 @@ public class AuthComponent extends ServiceLogicComponent {
     }
 }
 `````
-In questo caso, il metodo setErrorCode viene utilizzato per impostare il codice di errore relativo all'autenticazione. Questo codice può essere successivamente recuperato tramite il metodo getErrorCode() della classe GenericLogicComponent.
-Questo metodo notifica che, durante l'esecuzione di una logica, è stato generato un evento, permettendo di segnalare il mancato rispetto di un requisito logico, come autorizzazioni insufficienti, dati mancanti o l'assenza di autenticazione. Inoltre, il codice di errore deve essere una stringa predefinita all'interno della classe.
- public abstract String getErrorCode();
+In questo caso, il metodo _setErrorCode_ viene utilizzato per impostare il codice di errore relativo all'autenticazione.
+Questo codice può essere successivamente recuperato tramite il metodo _getErrorCode_ della classe **GenericLogicComponent**.
+Questo metodo notifica che, durante l'esecuzione di una logica, è stato generato un evento, permettendo di segnalare 
+il mancato rispetto di un requisito logico, come autorizzazioni insufficienti, dati mancanti o l'assenza di autenticazione.Inoltre, il codice di errore deve essere una stringa predefinita all'interno della classe.
+` public abstract String getErrorCode();`
 
-
-Quando il sistema gestisce le richieste di pagina, viene invocato il metodo executeComponentsLogic(), che esegue la logica di tutti i componenti registrati. Se uno di questi componenti fallisce nell'esecuzione della propria logica, viene stampato un messaggio di errore e il metodo restituisce il codice di errore corrispondente.
-
+Quando il sistema gestisce le richieste di pagina, viene invocato il metodo **executeComponentsLogic**, che esegue la logica di tutti i componenti registrati. Se uno di questi componenti fallisce nell'esecuzione della propria logica, viene stampato un messaggio di errore e il metodo restituisce il codice di errore corrispondente.
+``````
 private Optional<String> executeComponentsLogic() {
     for (GenericLogicComponent component : LogicComponents) {
         if (!component.executeLogic()) {
@@ -78,16 +79,15 @@ private Optional<String> executeComponentsLogic() {
     }
     return Optional.empty();
 }
+``````
+Dopo aver eseguito la logica dei componenti, il codice di errore viene utilizzato per determinare quale pagina di errore visualizzare.Se viene restituito un codice di errore, il sistema consulta la mappa degli errori per ottenere l'indirizzamento corretto. Se non viene trovato un indirizzamento specifico per il codice, viene utilizzata una pagina di errore predefinita.
 
-Dopo aver eseguito la logica dei componenti, il codice di errore viene utilizzato per determinare quale pagina di errore visualizzare. Se viene restituito un codice di errore, il sistema consulta la mappa degli errori per ottenere l'indirizzamento corretto. Se non viene trovato un indirizzamento specifico per il codice, viene utilizzata una pagina di errore predefinita.
-
-
+```
 Optional<String> errorCode = executeComponentsLogic();
 if (errorCode.isPresent()) {
     // Ottieni la pagina di errore dalla mappa, oppure usa la pagina di default
     return errorPageMap.getOrDefault(errorCode.get(), errorPageMap.get("default"));
 }
-
-
+```
 In questo modo, il sistema non solo gestisce in modo efficace gli errori noti associati a specifiche funzionalità, ma fornisce anche una logica chiara e coerente per la gestione degli errori in generale. Questo approccio migliora l'esperienza utente, garantendo che gli utenti vengano reindirizzati a pagine di errore appropriate e, in assenza di una pagina specifica, a una pagina di errore predefinita, facilitando così la risoluzione dei problemi.
 
