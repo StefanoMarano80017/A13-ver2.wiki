@@ -23,8 +23,8 @@ Il principale obiettivo di **GameController** è quello di gestire il ciclo di v
 
 2.  **GameLogic** è una classe astratta che definisce la struttura per la logica del gioco. Essa gestisce gli aspetti comuni delle varie logiche 
     di gioco, come la creazione e la terminazione di giochi, round e turni. Include informazioni sul giocatore, sulla classe da testare 
-    (ClasseUT), sul tipo di robot e sulla difficoltà. Definisce metodi che devono essere implementati nelle classi derivate, come _playTurn_, 
-    _isGameEnd_ e _GetScore_. Inoltre, offre implementazioni comuni per la creazione di giochi, turni e round, utilizzando ServiceManager per 
+    (ClasseUT), sul tipo di robot e sulla difficoltà. Definisce metodi che devono essere implementati nelle classi derivate, come _playTurn()_, 
+    _isGameEnd()_ e _GetScore()_. Inoltre, offre implementazioni comuni per la creazione di giochi, turni e round, utilizzando ServiceManager per 
     interagire con i servizi.
 
 
@@ -32,9 +32,9 @@ Il principale obiettivo di **GameController** è quello di gestire il ciclo di v
    dei turni e la transizione tra gli stati del gioco.Conserva lo stato attuale del gioco e il numero di turni giocati. 
    Implementa i seguenti metodi:
 
-   •  _playTurn_ : Gestisce l'azione di un turno, creando un nuovo turno, aggiornando i punteggi e verificando se il gioco è terminato.
+   •  _playTurn()_ : Gestisce l'azione di un turno, creando un nuovo turno, aggiornando i punteggi e verificando se il gioco è terminato.
    
-   • _isGameEnd_: Controlla se il gioco è finito esaminando lo stato corrente.
+   • _isGameEnd()_: Controlla se il gioco è finito esaminando lo stato corrente.
 
    • _GetScore(coverege)_ : Calcola il punteggio in base alla copertura del codice e al numero di turni giocati, applicando una penalità per 
      ogni turno aggiuntivo.
