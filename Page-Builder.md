@@ -28,11 +28,11 @@ L'obiettivo principale di PageBuilder è fornire un framework robusto e scalabil
         al modello.Questi dati vengono poi inseriti nel modello utilizzando una chiave specifica, permettendo una corretta visualizzazione delle 
         informazioni nella pagina
 
-4.   **GenericLogicComponent**  è una classe astratta che stabilisce la struttura per i componenti logici nel sistema.
-        Pertanto,presenta: 
-          * executeLogic(): Esegue la logica del componente. Restituisce true se l'esecuzione è andata a buon fine, altrimenti restituisce false.
-          * getErrorCode(): Restituisce un codice di errore in caso di problemi nella logica, come l'autenticazione fallita o dati mancanti.
-
+4.   **GenericLogicComponent**  è una classe astratta che stabilisce la struttura per i componenti logici nel sistema. 
+       Pertanto, il componente offre due funzionalità principali: il metodo _executeLogic()_, che si occupa di eseguire la logica del componente 
+       restituendo true in caso di successo o false in caso di errore, e il metodo _getErrorCode()_, il quale fornisce un codice di errore utile 
+       per identificare eventuali problemi, come un'autenticazione fallita o la mancanza di dati necessari.
+            
 5.   **AuthComponent** è un'estensione di ServiceLogicComponent e si occupa della logica di autenticazione degli utenti.
       Per verificare l'autenticazione, utilizza il ServiceManager inviando una richiesta al servizio per controllare se l'utente dispone delle 
       autorizzazioni necessarie. In caso di autenticazione fallita, il componente restituisce un codice di errore specifico (come Auth_error), 
