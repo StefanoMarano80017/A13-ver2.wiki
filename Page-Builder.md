@@ -8,3 +8,33 @@
 Obiettivi
 
 L'obiettivo principale di PageBuilder è fornire un framework robusto e scalabile per la costruzione di pagine web, riducendo il tempo di sviluppo e aumentando la riutilizzabilità dei componenti. Con la sua capacità di gestire dinamicamente contenuti e servizi, PageBuilder si propone di migliorare l'efficienza e la qualità delle applicazioni web.
+
+
+## Class Diagram:Components
+
+![cd_comp](https://github.com/user-attachments/assets/3d281d10-040e-41a8-89bb-35c7221f2ffb)
+
+1.    **PageBuilder** è il fulcro del sistema di costruzione dinamica delle pagine .È stato progettato per combinare logic componets e object 
+       componets,consentendo un'elevata flessibilità e modularità.E'responsabile della gestione e del rendering delle pagine,
+       orchestrando l'esecuzione di vari componenti e gestendo eventuali errori che possono sorgere durante il processo.
+
+2.   **GenericObjectComponent** funge da classe base per la gestione degli oggetti destinati al modello della pagina.
+       Inserimento dati nel modello ,sfruttando una mappa chiamata Model per contenere oggetti associati a chiavi 
+       specifiche. Questi oggetti possono poi essere passati al template per il rendering della pagina Consente l'estensione da parte di 
+       componenti oggettuali specifici, come il ServiceObjectComponent, per implementare logiche più complesse.
+
+3.    **ServiceObjectComponent** estende il GenericObjectComponent ed è specializzato nel recupero di dati da servizi esterni.Il recupero 
+        dinamico dei dati avviene tramite il ServiceManager, che effettua richieste verso servizi esterni per ottenere le informazioni necessarie 
+        al modello.Questi dati vengono poi inseriti nel modello utilizzando una chiave specifica, permettendo una corretta visualizzazione delle 
+        informazioni nella pagina
+
+4.   **GenericLogicComponent**  è una classe astratta che stabilisce la struttura per i componenti logici nel sistema.
+        Pertanto,presenta: 
+          * executeLogic(): Esegue la logica del componente. Restituisce true se l'esecuzione è andata a buon fine, altrimenti restituisce false.
+          * getErrorCode(): Restituisce un codice di errore in caso di problemi nella logica, come l'autenticazione fallita o dati mancanti.
+
+5.   **AuthComponent** è un'estensione di ServiceLogicComponent e si occupa della logica di autenticazione degli utenti.
+      Per verificare l'autenticazione, utilizza il ServiceManager inviando una richiesta al servizio per controllare se l'utente dispone delle 
+      autorizzazioni necessarie. In caso di autenticazione fallita, il componente restituisce un codice di errore specifico (come Auth_error), 
+      che può essere utilizzato per reindirizzare l'utente a una pagina di login.
+
