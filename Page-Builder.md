@@ -42,20 +42,18 @@ L'obiettivo principale di PageBuilder è fornire un framework robusto e scalabil
 Per la gestione degli errori, è implementato un sistema centralizzato basato su una mappa che collega i codici di errore a pagine di destinazione specifiche. Questo permette una gestione unificata degli errori, come quelli relativi all'autenticazione o alla mancanza di dati.
 La gestione degli errori nel sistema è implementata attraverso la funzione setStandardErrorPage(), la quale stabilisce il comportamento predefinito in caso di errori.
 
-**// Qui setto il comportamento standard agli errori**  
+_// Qui setto il comportamento standard agli errori_
 ```
 private void setStandardErrorPage() {
     errorPageMap.put("Auth_error", "redirect:/login");
     errorPageMap.put("default", "redirect:/error");
 }
 ```
+In questa funzione, viene utilizzata la put per associare una chiave identificativa di errore a una specifica pagina di indirizzamento.
+Ciò permette allo sviluppatore di configurare nuovi codici di errore con relativi pagine personalizzate rispetto al tipo di scenario.
+Un esempio concreto di questa logica è fornito dalla classe _AuthComponent_, che gestisce il processo di autenticazione degli utenti.
 
-
-In questa funzione, viene utilizzata la put per associare una chiave identificativa di errore a una specifica pagina di indirizzamento. Ciò permette allo sviluppatore di configurare nuovi codici di errore con relativi pagine personalizzate rispetto al tipo di scenario.
-
-Un esempio concreto di questa logica è fornito dalla classe AuthComponent, che gestisce il processo di autenticazione degli utenti.
-
-
+`````
 public class AuthComponent extends ServiceLogicComponent {
     // Questo è a tutti gli effetti un wrapper per avere velocemente il check dell'autenticazione.
     public AuthComponent(ServiceManager serviceManager, String jwt) {
@@ -63,6 +61,7 @@ public class AuthComponent extends ServiceLogicComponent {
         setErrorCode("Auth_error");
     }
 }
+`````
 In questo caso, il metodo setErrorCode viene utilizzato per impostare il codice di errore relativo all'autenticazione. Questo codice può essere successivamente recuperato tramite il metodo getErrorCode() della classe GenericLogicComponent.
 Questo metodo notifica che, durante l'esecuzione di una logica, è stato generato un evento, permettendo di segnalare il mancato rispetto di un requisito logico, come autorizzazioni insufficienti, dati mancanti o l'assenza di autenticazione. Inoltre, il codice di errore deve essere una stringa predefinita all'interno della classe.
  public abstract String getErrorCode();
