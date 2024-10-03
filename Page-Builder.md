@@ -49,3 +49,46 @@ private void setStandardErrorPage() {
     errorPageMap.put("default", "redirect:/error");
 }
 ```
+
+
+In questa funzione, viene utilizzata la put per associare una chiave identificativa di errore a una specifica pagina di indirizzamento. Ciò permette allo sviluppatore di configurare nuovi codici di errore con relativi pagine personalizzate rispetto al tipo di scenario.
+
+Un esempio concreto di questa logica è fornito dalla classe AuthComponent, che gestisce il processo di autenticazione degli utenti.
+
+
+public class AuthComponent extends ServiceLogicComponent {
+    // Questo è a tutti gli effetti un wrapper per avere velocemente il check dell'autenticazione.
+    public AuthComponent(ServiceManager serviceManager, String jwt) {
+        super(serviceManager, "T23", "GetAuthenticated", jwt);
+        setErrorCode("Auth_error");
+    }
+}
+In questo caso, il metodo setErrorCode viene utilizzato per impostare il codice di errore relativo all'autenticazione. Questo codice può essere successivamente recuperato tramite il metodo getErrorCode() della classe GenericLogicComponent.
+Questo metodo notifica che, durante l'esecuzione di una logica, è stato generato un evento, permettendo di segnalare il mancato rispetto di un requisito logico, come autorizzazioni insufficienti, dati mancanti o l'assenza di autenticazione. Inoltre, il codice di errore deve essere una stringa predefinita all'interno della classe.
+ public abstract String getErrorCode();
+
+
+Quando il sistema gestisce le richieste di pagina, viene invocato il metodo executeComponentsLogic(), che esegue la logica di tutti i componenti registrati. Se uno di questi componenti fallisce nell'esecuzione della propria logica, viene stampato un messaggio di errore e il metodo restituisce il codice di errore corrispondente.
+
+private Optional<String> executeComponentsLogic() {
+    for (GenericLogicComponent component : LogicComponents) {
+        if (!component.executeLogic()) {
+            System.out.println("Logica fallita per il componente: " + component.getClass().getSimpleName());
+            return Optional.of(component.getErrorCode()); // Restituisce il codice d'errore
+        }
+    }
+    return Optional.empty();
+}
+
+Dopo aver eseguito la logica dei componenti, il codice di errore viene utilizzato per determinare quale pagina di errore visualizzare. Se viene restituito un codice di errore, il sistema consulta la mappa degli errori per ottenere l'indirizzamento corretto. Se non viene trovato un indirizzamento specifico per il codice, viene utilizzata una pagina di errore predefinita.
+
+
+Optional<String> errorCode = executeComponentsLogic();
+if (errorCode.isPresent()) {
+    // Ottieni la pagina di errore dalla mappa, oppure usa la pagina di default
+    return errorPageMap.getOrDefault(errorCode.get(), errorPageMap.get("default"));
+}
+
+
+In questo modo, il sistema non solo gestisce in modo efficace gli errori noti associati a specifiche funzionalità, ma fornisce anche una logica chiara e coerente per la gestione degli errori in generale. Questo approccio migliora l'esperienza utente, garantendo che gli utenti vengano reindirizzati a pagine di errore appropriate e, in assenza di una pagina specifica, a una pagina di errore predefinita, facilitando così la risoluzione dei problemi.
+
