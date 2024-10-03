@@ -1,22 +1,2 @@
-# Introduzione
-
-# class diagramm 
-
-  //ogni classe che ruolo ha 
-
-# Come si usa 
-  
-  //piccolo tutorial 
-
-# sequence 
-
-
-# (opzionale) Come estendere 
-
-//nel caso di component e gamelogic 
-
-
-- pagina spiegazione page builder ed un esempio dal gui controller (come definire una pagina)
-- pagina spiegazione interfaccia REST, come definire azioni e far vedere come registrare azioni e servizi 
-- pagina spiegazione Gamelogic, come definire una nuova classe per un nuovo gioco 
-- pagina spiegazione page component logic, come definire un errore 
+**### # Introduzione**
+Questo Wiki illustra i concetti fondamentali del sistema di testing interattivo basato su microservizi su cui abbiamo lavorato. L'attenzione è rivolta principalmente all'integrazione tra i task T5 (gestione dell'avvio delle partite e selezione dei parametri di gioco) e T6 (editor di test), con l'obiettivo di rendere il codice più efficiente, modulare e facilmente adattabile a futuri cambiamenti. Lo scopo di questa Wiki è fornire una guida pratica per comprendere il ruolo dei vari componenti, il loro utilizzo all'interno del sistema e le principali sequenze operative.
