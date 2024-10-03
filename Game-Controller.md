@@ -41,7 +41,7 @@ Il principale obiettivo di **GameController** è quello di gestire il ciclo di v
 
 ## Caso d'Uso: Creazione di una Nuova Modalità di Gioco
 
-Il sistema utilizza una classe astratta, GameLogic, come base per la gestione della logica di gioco. Per creare una nuova modalità di gioco, è necessario derivare una nuova classe da GameLogic e implementare i tre metodi astratti: playTurn(), isGameEnd(), e GetScore() e il metodo CreateGame().
+Il sistema utilizza una classe astratta, GameLogic, come base per la gestione della logica di gioco. Per creare una nuova modalità di gioco, è necessario derivare una nuova classe da GameLogic e implementare i tre metodi astratti: playTurn(), isGameEnd(), e GetScore() ed eventualmente il metodo CreateGame().
 
 1. **Creare una Nuova Classe che Estende GameLogic**
 Il primo passo è creare una nuova classe che estenda GameLogic. Questa classe rappresenterà la nuova modalità di gioco
@@ -55,7 +55,8 @@ Il metodo isGameEnd() deve restituire un valore booleano che indica se il gioco 
 4. **Implementare il Metodo GetScore()**
 Il metodo GetScore() calcola il punteggio dell'utente in base a una metrica specifica (es. copertura del codice, prestazioni del robot, ecc.). Questo punteggio è spesso influenzato dal numero di round giocati o dalla performance nel turno.
 
-5. **Integrare la Nuova Modalità nel Sistema**
+# da fare
+5. **Integrare la Nuova Modalità nel Sistema**  
 Dopo aver creato la nuova modalità di gioco, è necessario integrarla nel sistema. Puoi farlo registrando la nuova modalità all'interno di GameController o altre parti del sistema che gestiscono i tipi di gioco.
 
 
