@@ -91,9 +91,10 @@ if (errorCode.isPresent()) {
 ```
 In questo modo, il sistema non solo gestisce in modo efficace gli errori noti associati a specifiche funzionalità, ma fornisce anche una logica chiara e coerente per la gestione degli errori in generale. Questo approccio migliora l'esperienza utente, garantendo che gli utenti vengano reindirizzati a pagine di errore appropriate e, in assenza di una pagina specifica, a una pagina di errore predefinita, facilitando così la risoluzione dei problemi.
 
-## Sequence Diagram:CreateGame
+## Sequence Diagram:Richiesta Editor
 
-Questo diagramma descrive il processo attraverso cui un utente autenticato avvia una nuova partita. Dopo aver selezionato i parametri di gioco (classe e robot), il sistema invia le informazioni al backend, che crea la partita e ne memorizza i dettagli. Successivamente, viene restituito all'utente l'ID della partita appena creata.
+Questo diagramma mostra il flusso di richiesta dell'editor da parte dell'utente, che inizia dopo la creazione della partita. Il sistema restituisce l'editor di test, permettendo all'utente di scrivere e inviare i test, che vengono poi compilati e confrontati con i risultati generati dai robot.
 
-![sd_createGame](https://github.com/user-attachments/assets/17cf9124-ca9e-4646-974b-e033353b24c8)
+![sd_editor](https://github.com/user-attachments/assets/d611dae2-4077-4dd8-a11b-4e4893b67deb)
+
 
