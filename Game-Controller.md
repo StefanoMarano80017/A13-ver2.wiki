@@ -7,10 +7,10 @@ Il principale obiettivo di **GameController** è quello di gestire il ciclo di v
 
 ![Game](https://github.com/user-attachments/assets/71176e5c-bbfc-4202-8f17-0a49f2252693)
 
-1.  **GameController**: Funge da interfaccia tra il client e il backend. La sua responsabilità è gestire le richieste HTTP, gestire e coordinare il ciclo di vita delle partite e interagire con i servizi esterni. In particolare:
+1.  **GameController**: Agisce come intermediario tra il client e il backend, occupandosi della gestione delle richieste HTTP, del coordinamento del ciclo di vita delle partite e dell'interazione con i servizi esterni. Nello specifico:
 
 * Tiene traccia delle partite attive in una mappa (activeGames), dove ogni partita è associata a un giocatore (playerId).
-* Riceve richieste dal client (come l'avvio di una partita o l'esecuzione di un turno) attraverso metodi annotati come @PostMapping e @GetMapping.
+* Riceve richieste dal client (come l'avvio di una partita o l'esecuzione di un turno) attraverso metodi annotati come _@PostMapping_ e _@GetMapping_.
 * Metodi di supporto: Come GetUserData o GetRobotScore, che si occupano di recuperare informazioni necessarie dalle chiamate ai servizi esterni.
 
 2.  **GameLogic**: Definisce i concetti di gioco come partite, round e turni. Offre metodi per crearli, giocarli e terminarli.
