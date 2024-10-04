@@ -36,7 +36,7 @@ Il primo passo è creare una nuova classe che estenda GameLogic. Questa classe r
 deve restituire un valore booleano che indica se il gioco è terminato. Questo viene determinato in base alla logica della modalità di gioco.
 
 4. **Implementare il Metodo GetScore()**
-Il metodo GetScore() calcola il punteggio dell'utente in base a una metrica specifica (es. copertura del codice, prestazioni del robot, ecc.). Questo punteggio è spesso influenzato dal numero di round giocati o dalla performance nel turno.
+per calcolare il punteggio dell'utente in base a una metrica specifica (es. copertura del codice, prestazioni del robot, ecc.). Questo punteggio è spesso influenzato dal numero di round giocati o dalla performance nel turno.
 
 5. **Integrare la Nuova Modalità nel Sistema**
 Dopo aver creato la nuova modalità di gioco, è necessario integrarla nel sistema. Puoi farlo registrando la nuova modalità all'interno di GameController o altre parti del sistema che gestiscono i tipi di gioco.
