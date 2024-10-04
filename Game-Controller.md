@@ -12,15 +12,13 @@ Il principale obiettivo di **GameController** è quello di gestire il ciclo di v
 * Metodi di supporto: Come GetUserData o GetRobotScore, che si occupano di recuperare informazioni necessarie dalle chiamate ai servizi esterni.
 
 2.  **GameLogic**: Definisce i concetti di gioco come partite, round e turni. Offre metodi per crearli, giocarli e terminarli.
-Fornisce metodi che le sottoclassi devono implementare per definire la logica specifica del gioco: come giocare un turno, determinare se il gioco è finito, e calcolare il punteggio.
-
-Metodi principali:
+Fornisce metodi che le sottoclassi devono implementare per definire la logica specifica del gioco: come giocare un turno, determinare se il gioco è finito, e calcolare il punteggio. Pertanto,i metodi principali:
 * playTurn: Definisce la logica di ogni turno.
 * isGameEnd: Definisce le condizioni di fine partita. 
 * GetScore: Calcola il punteggio del giocatore in base a determinate metriche (come la copertura del codice).
 
-  GameLogic definisce quindi la struttura e le regole di gioco. Le sottoclassi che estendono GameLogic implementano i dettagli specifici del 
-  gioco. Non interagisce direttamente con il client o le richieste HTTP, ma si occupa della gestione interna del gioco.
+  Quindi, GameLogic definisce quindi la struttura e le regole di gioco. Le sottoclassi che estendono GameLogic implementano i dettagli specifici 
+ del gioco. Non interagisce direttamente con il client o le richieste HTTP, ma si occupa della gestione interna del gioco.
 
 3. **TurnBasedGameLogic** estende GameLogic e implementa la logica di gioco specifica per la modalità sfida. 
 
