@@ -1,8 +1,6 @@
 Il principale obiettivo di **GameController** è quello di gestire il ciclo di vita di una partita in modo fluido e coerente, garantendo un'esperienza di gioco bilanciata e coinvolgente per gli utenti. Il design modulare e integrabile del controller permette di estendere facilmente la logica a nuovi giochi, migliorando la flessibilità dell'architettura di gioco.
 
 
-
-
 ## Class Diagram:Game
 
 ![Game](https://github.com/user-attachments/assets/71176e5c-bbfc-4202-8f17-0a49f2252693)
@@ -17,9 +15,9 @@ Il principale obiettivo di **GameController** è quello di gestire il ciclo di v
 Fornisce metodi che le sottoclassi devono implementare per definire la logica specifica del gioco: come giocare un turno, come determinare se il gioco è finito, e come calcolare il punteggio.
 
 Metodi principali:
-playTurn: Definisce la logica di ogni turno. Viene implementato dalle sottoclassi.
-isGameEnd: Definisce le condizioni di fine partita. Viene implementato dalle sottoclassi.
-GetScore: Calcola il punteggio del giocatore in base a determinate metriche (come la copertura del codice). Viene implementato dalle sottoclassi.
+playTurn: Definisce la logica di ogni turno.
+isGameEnd: Definisce le condizioni di fine partita. 
+GetScore: Calcola il punteggio del giocatore in base a determinate metriche (come la copertura del codice).
 
 GameLogic definisce quindi la struttura e le regole di gioco. Le sottoclassi che estendono GameLogic implementano i dettagli specifici del gioco. Non interagisce direttamente con il client o le richieste HTTP, ma si occupa della gestione interna del gioco.
 
