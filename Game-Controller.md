@@ -15,9 +15,9 @@ Il principale obiettivo di **GameController** è quello di gestire il ciclo di v
 Fornisce metodi che le sottoclassi devono implementare per definire la logica specifica del gioco: come giocare un turno, come determinare se il gioco è finito, e come calcolare il punteggio.
 
 Metodi principali:
-playTurn: Definisce la logica di ogni turno.
-isGameEnd: Definisce le condizioni di fine partita. 
-GetScore: Calcola il punteggio del giocatore in base a determinate metriche (come la copertura del codice).
+* playTurn: Definisce la logica di ogni turno.
+* isGameEnd: Definisce le condizioni di fine partita. 
+* GetScore: Calcola il punteggio del giocatore in base a determinate metriche (come la copertura del codice).
 
 GameLogic definisce quindi la struttura e le regole di gioco. Le sottoclassi che estendono GameLogic implementano i dettagli specifici del gioco. Non interagisce direttamente con il client o le richieste HTTP, ma si occupa della gestione interna del gioco.
 
