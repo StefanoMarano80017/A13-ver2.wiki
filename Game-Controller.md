@@ -3,41 +3,27 @@ Il principale obiettivo di **GameController** è quello di gestire il ciclo di v
 
 
 
-
-
 ## Class Diagram:Game
 
 ![Game](https://github.com/user-attachments/assets/71176e5c-bbfc-4202-8f17-0a49f2252693)
 
-1.  **GameController** è un controller REST che gestisce tutte le interazioni legate alla logica di gioco e all'editor. Essa espone vari endpoint 
-    per gestire le partite attive e le relative operazioni.Mantiene una mappa dei giochi attivi, identificati dall'ID del giocatore. Utilizza 
-    un'istanza di ServiceManager per effettuare chiamate ai servizi e ottenere i dati necessari per la logica di gioco. 
-    Tra le varie API disponibili:
+1.  **GameController**: Funge da interfaccia tra il client e il backend. La sua responsabilità è gestire le richieste HTTP, gestire e coordinare il ciclo di vita delle partite e interagire con i servizi esterni. In particolare:
 
-     •  _StartGame_: Avvia una nuova partita se non ne esiste già una.
+* Tiene traccia delle partite attive in una mappa (activeGames), dove ogni partita è associata a un giocatore (playerId).
+* Riceve richieste dal client (come l'avvio di una partita o l'esecuzione di un turno) attraverso metodi annotati come @PostMapping e @GetMapping.
+* Metodi di supporto: Come GetUserData o GetRobotScore, che si occupano di recuperare informazioni necessarie dalle chiamate ai servizi esterni.
 
-     •  _GetGame_  : Restituisce i giochi attivi.
+2.  **GameLogic**: Definisce i concetti di gioco come partite, round e turni. Offre metodi per crearli, giocarli e terminarli.
+Fornisce metodi che le sottoclassi devono implementare per definire la logica specifica del gioco: come giocare un turno, come determinare se il gioco è finito, e come calcolare il punteggio.
 
-     •  _Runner_   : Gestisce l'esecuzione di un turno, raccoglie i punteggi dell'utente e del robot, calcola la copertura del codice e aggiorna 
-                     lo stato della partita.
+Metodi principali:
+playTurn: Definisce la logica di ogni turno. Viene implementato dalle sottoclassi.
+isGameEnd: Definisce le condizioni di fine partita. Viene implementato dalle sottoclassi.
+GetScore: Calcola il punteggio del giocatore in base a determinate metriche (come la copertura del codice). Viene implementato dalle sottoclassi.
 
-2.  **GameLogic** è una classe astratta che definisce la struttura per la logica del gioco. Essa gestisce gli aspetti comuni delle varie logiche 
-    di gioco, come la creazione e la terminazione di giochi, round e turni. Include informazioni sul giocatore, sulla classe da testare 
-    (ClasseUT), sul tipo di robot e sulla difficoltà. Definisce metodi che devono essere implementati nelle classi derivate, come _playTurn()_, 
-    _isGameEnd()_ e _GetScore()_. Inoltre, offre implementazioni comuni per la creazione di giochi, turni e round, utilizzando ServiceManager per 
-    interagire con i servizi.
+GameLogic definisce quindi la struttura e le regole di gioco. Le sottoclassi che estendono GameLogic implementano i dettagli specifici del gioco. Non interagisce direttamente con il client o le richieste HTTP, ma si occupa della gestione interna del gioco.
 
-
-3. **TurnBasedGameLogic** estende GameLogic e implementa la logica di gioco specifica per i giochi basati su turni. Essa gestisce l'esecuzione 
-   dei turni e la transizione tra gli stati del gioco.Conserva lo stato attuale del gioco e il numero di turni giocati. 
-   Implementa i seguenti metodi:
-
-   •  _playTurn()_ : Gestisce l'azione di un turno, creando un nuovo turno, aggiornando i punteggi e verificando se il gioco è terminato.
-   
-   • _isGameEnd()_: Controlla se il gioco è finito esaminando lo stato corrente.
-
-   • _GetScore(coverege)_ : Calcola il punteggio in base alla copertura del codice e al numero di turni giocati, applicando una penalità per 
-     ogni turno aggiuntivo.
+3. **TurnBasedGameLogic** estende GameLogic e implementa la logica di gioco specifica per la modalità sfida. 
 
 ## Caso d'Uso: Creazione di una Nuova Modalità di Gioco
 
