@@ -19,7 +19,8 @@ Metodi principali:
 * isGameEnd: Definisce le condizioni di fine partita. 
 * GetScore: Calcola il punteggio del giocatore in base a determinate metriche (come la copertura del codice).
 
-GameLogic definisce quindi la struttura e le regole di gioco. Le sottoclassi che estendono GameLogic implementano i dettagli specifici del gioco. Non interagisce direttamente con il client o le richieste HTTP, ma si occupa della gestione interna del gioco.
+  GameLogic definisce quindi la struttura e le regole di gioco. Le sottoclassi che estendono GameLogic implementano i dettagli specifici del 
+  gioco. Non interagisce direttamente con il client o le richieste HTTP, ma si occupa della gestione interna del gioco.
 
 3. **TurnBasedGameLogic** estende GameLogic e implementa la logica di gioco specifica per la modalità sfida. 
 
