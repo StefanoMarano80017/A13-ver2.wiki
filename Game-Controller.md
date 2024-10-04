@@ -30,10 +30,10 @@ Il sistema utilizza una classe astratta, GameLogic, come base per la gestione de
 Il primo passo è creare una nuova classe che estenda GameLogic. Questa classe rappresenterà la nuova modalità di gioco
 
 2. **Implementare il Metodo playTurn()**
-Il metodo playTurn() è responsabile della logica che si verifica ogni volta che viene giocato un turno. Può includere la creazione di nuovi turni, la raccolta di punteggi, e la transizione tra gli stati del gioco.
+è responsabile della logica che si verifica ogni volta che viene giocato un turno. Può includere la creazione di nuovi turni, la raccolta di punteggi, e la transizione tra gli stati del gioco.
 
 3. **Implementare il Metodo isGameEnd()**
-Il metodo isGameEnd() deve restituire un valore booleano che indica se il gioco è terminato. Questo viene determinato in base alla logica della modalità di gioco.
+deve restituire un valore booleano che indica se il gioco è terminato. Questo viene determinato in base alla logica della modalità di gioco.
 
 4. **Implementare il Metodo GetScore()**
 Il metodo GetScore() calcola il punteggio dell'utente in base a una metrica specifica (es. copertura del codice, prestazioni del robot, ecc.). Questo punteggio è spesso influenzato dal numero di round giocati o dalla performance nel turno.
