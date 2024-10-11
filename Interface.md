@@ -76,6 +76,8 @@ Per creare un nuovo servizio, lo sviluppatore deve definire una nuova classe che
 
 ### Come dovrà essere aggiornato il metodo ServiceManager:
 
+// Il seguente pezzo di codice si trova nel package Interfaces/ServiceManager.java 
+
 ```
    public ServiceManager(RestTemplate restTemplate) {
         this.logger = new ServiceManagerLogger();
