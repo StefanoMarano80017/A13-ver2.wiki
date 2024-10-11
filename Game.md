@@ -3,7 +3,8 @@ Il principale obiettivo di **GameController** è quello di gestire il ciclo di v
 
 ## Class Diagram:Game
 
-![CD_game](https://github.com/user-attachments/assets/43f30327-982a-467c-b5bc-4f524944133a)
+![game](https://github.com/user-attachments/assets/47f3ac54-c539-4714-a691-00f5a586550e)
+
 
 1.  **GameController**: Agisce come intermediario tra il client e il backend, occupandosi della gestione delle richieste HTTP, del coordinamento del ciclo di vita delle partite e dell'interazione con i servizi esterni. Nello specifico:
 
