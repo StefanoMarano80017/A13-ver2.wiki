@@ -12,7 +12,7 @@ L'obiettivo principale di ServiceManager è migliorare la scalabilità e la fles
 
 ## Class Diagram: Interfaces
 
-![CD_Interface](https://github.com/user-attachments/assets/df0e844e-8126-43b7-91fd-7d012ec61ea5)
+![CD_Interface](https://github.com/user-attachments/assets/e508ee60-4061-41ee-894e-73fd3fd9243b)
 
 1. **BaseService:** È un'implementazione astratta che serve da base per i servizi che comunicano con API REST, offrendo un'infrastruttura condivisa per le operazioni e la gestione delle chiamate HTTP.Offre la possibilità di registrare le azioni disponibili per il servizio tramite il metodo _registerAction()_. Per gestire le richieste, implementa il metodo _handleRequest()_, che verifica l'esistenza dell'azione richiesta ed esegue la relativa operazione. Comprende metodi per effettuare chiamate HTTP di tipo GET, POST, PUT e DELETE (chiamate REST), occupandosi sia della costruzione degli URI che dell'elaborazione delle risposte. Inoltre, gestisce le eccezioni che possono sorgere durante le chiamate REST, fornendo messaggi di errore chiari e comprensibili.
 
