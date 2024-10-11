@@ -12,7 +12,7 @@ L'obiettivo principale di PageBuilder è fornire un framework robusto e scalabil
 
 ## Class Diagram:Components
 
-![CD_Component](https://github.com/user-attachments/assets/9fb14fbb-ee88-499d-b10a-f2b6488c891f)
+![CD_Component](https://github.com/user-attachments/assets/ee7a757b-5986-4c9b-ae20-29f31ed799ab)
 
 1.    **PageBuilder** è il fulcro del sistema di costruzione dinamica delle pagine .È stato progettato per combinare logic componets e object 
        componets,consentendo un'elevata flessibilità e modularità.E'responsabile della gestione e del rendering delle pagine,
