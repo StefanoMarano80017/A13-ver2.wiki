@@ -43,8 +43,9 @@ L'obiettivo principale di PageBuilder è fornire un framework robusto e scalabil
 Per la gestione degli errori, è implementato un sistema centralizzato basato su una mappa che collega i codici di errore a pagine di destinazione specifiche. Questo permette una gestione unificata degli errori, come quelli relativi all'autenticazione o alla mancanza di dati.
 La gestione degli errori nel sistema è implementata attraverso la funzione setStandardErrorPage(), la quale stabilisce il comportamento predefinito in caso di errori.
 
-_// Qui setto il comportamento standard agli errori. Il seguente pezzo di codice si trova nel package Components/PageBuilder.java 
+Qui setto il comportamento standard agli errori. 
 ```
+//Il seguente pezzo di codice si trova nel package Components/PageBuilder.java 
 private void setStandardErrorPage() {
     errorPageMap.put("Auth_error", "redirect:/login");
     errorPageMap.put("default", "redirect:/error");
@@ -54,9 +55,8 @@ In questa funzione, viene utilizzata la put per associare una chiave identificat
 Ciò permette allo sviluppatore di configurare nuovi codici di errore con relativi pagine personalizzate rispetto al tipo di scenario.
 Un esempio concreto di questa logica è fornito dalla classe _AuthComponent_, che gestisce il processo di autenticazione degli utenti.
 
-// Il seguente pezzo di codice si trova nel package Components/AuthComponent.java 
-
 `````
+//Il seguente pezzo di codice si trova nel package Components/AuthComponent.java 
 public class AuthComponent extends ServiceLogicComponent {
     // Questo è a tutti gli effetti un wrapper per avere velocemente il check dell'autenticazione.
     public AuthComponent(ServiceManager serviceManager, String jwt) {
@@ -70,15 +70,14 @@ Questo codice può essere successivamente recuperato tramite il metodo _getError
 Questo metodo notifica che, durante l'esecuzione di una logica, è stato generato un evento, permettendo di segnalare 
 il mancato rispetto di un requisito logico, come autorizzazioni insufficienti, dati mancanti o l'assenza di autenticazione.Inoltre, il codice di errore deve essere una stringa predefinita all'interno della classe.
 
-// Il seguente pezzo di codice si trova nel package Components/GenericLogicComponent.java 
-
-` public abstract String getErrorCode();`
-
+``````
+// Il seguente pezzo di codice si trova nel package Components/GenericLogicComponent.java  
+public abstract String getErrorCode();
+``````
 Quando il sistema gestisce le richieste di pagina, viene invocato il metodo **executeComponentsLogic**, che esegue la logica di tutti i componenti registrati. Se uno di questi componenti fallisce nell'esecuzione della propria logica, viene stampato un messaggio di errore e il metodo restituisce il codice di errore corrispondente.
 
-// Il seguente pezzo di codice si trova nel package Components/PageBuilder.java 
-
 ``````
+// Il seguente pezzo di codice si trova nel package Components/PageBuilder.java 
     private List<String> executeComponentsLogic() {
         // Lista per raccogliere eventuali errori
         List<String> errorCodes = new ArrayList<>(); 
@@ -95,9 +94,8 @@ Quando il sistema gestisce le richieste di pagina, viene invocato il metodo **ex
 Dopo aver eseguito la logica dei componenti, il codice di errore viene utilizzato per determinare quale pagina di errore visualizzare.Se viene restituito un codice di errore, il sistema consulta la mappa degli errori per ottenere l'indirizzamento corretto. 
 Se non viene trovato un indirizzamento specifico per il codice, viene utilizzata una pagina di errore predefinita.
 
-// Il seguente pezzo di codice si trova nel package Components/PageBuilder.java 
-
 ```
+// Il seguente pezzo di codice si trova nel package Components/PageBuilder.java 
     // Metodo principale flusso per una richiesta di pagina
     // Esegue la logica di ogni componente, poi elabora i dati da inserire nel template
     public String handlePageRequest() {
