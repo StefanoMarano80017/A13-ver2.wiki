@@ -12,22 +12,19 @@ Il funzionamento ruota attorno al **GameController**, il cui obbiettivo è quell
 ![game](https://github.com/user-attachments/assets/47f3ac54-c539-4714-a691-00f5a586550e)
 
 
-1.  **GameController**: Agisce come intermediario tra il client e il backend, occupandosi della gestione delle richieste HTTP, del coordinamento del ciclo di vita delle partite e dell'interazione con i servizi esterni. 
+1.  **GameController**: Agisce come intermediario tra il client e il backend, occupandosi della gestione delle routing relativo ai giochi, del coordinamento del ciclo di vita delle partite e dell'interazione con i servizi esterni. 
+Al suo interno è integrato un ServiceManager (vedi package Interface), poiché i giochi spesso interagiscono con servizi esterni (ad esempio, per salvare i risultati o ottenere nuove sfide). L'integrazione fornisce chiamate HTTP e gestire risorse in modo efficiente già pronte per l'utente.
 Nello specifico:
   - Tiene traccia delle partite attive in una mappa (activeGames), dove ogni partita è associata a un giocatore (playerId).
   - Riceve richieste dal client (come l'avvio di una partita o l'esecuzione di un turno) attraverso metodi annotati come _@PostMapping_ e _@GetMapping_.
   - Metodi di supporto: Come GetUserData o GetRobotScore, che si occupano di recuperare informazioni necessarie dalle chiamate ai servizi esterni.
 
-Al suo interno è integrato un ServiceManager (vedi package Interface), poiché i giochi spesso interagiscono con servizi esterni (ad esempio, per salvare i risultati o ottenere nuove sfide). L'integrazione fornisce chiamate HTTP e gestire risorse in modo efficiente già pronte per l'utente.
-
-2.  **GameLogic**: Definisce i concetti di gioco come partite, round e turni. Offre metodi per crearli, giocarli e terminarli.
-Fornisce metodi che le sottoclassi devono implementare per definire la logica specifica del gioco: come giocare un turno, determinare se il gioco è finito, e calcolare il punteggio. Pertanto, i metodi principali:
+2.  **GameLogic**: Definisce i concetti di gioco come partite, round e turni. Offre metodi per creare, giocaree terminare una partita.
+Quindi, GameLogic definisce la struttura e le regole dei giochi, mentre le sottoclassi che estendono GameLogic implementano i dettagli specifici della singola modalità di gioco. Non interagisce direttamente con il client o le richieste HTTP, ma si occupa solo della logica interna di una partita.
+Fornisce metodi che le sottoclassi devono implementare per definire la logica specifica del gioco, che sono:
  - _playTurn_: Definisce la logica di ogni turno.
  - _isGameEnd_: Definisce le condizioni di fine partita. 
  - _GetScore_: Calcola il punteggio del giocatore in base a determinate metriche (come la copertura del codice).
-
-  Quindi, GameLogic definisce quindi la struttura e le regole di gioco. Le sottoclassi che estendono GameLogic implementano i dettagli specifici 
- del gioco. Non interagisce direttamente con il client o le richieste HTTP, ma si occupa della gestione interna del gioco.
 
 3. **TurnBasedGameLogic** estende GameLogic e fornisce un'implementazione pronta che gestisce il passaggio tra turni e il controllo delle condizioni di vittoria o sconfitta, mantenendo uno stato coerente del gioco. Implementa la logica di gioco specifica per la modalità **sfida**.
 
