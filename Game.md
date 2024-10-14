@@ -1,4 +1,10 @@
-Il principale obiettivo di **GameController** è quello di gestire il ciclo di vita di una partita in modo fluido e coerente, garantendo un'esperienza di gioco bilanciata e coinvolgente per gli utenti. Il design modulare e integrabile del controller permette di estendere facilmente la logica a nuovi giochi, migliorando la flessibilità dell'architettura di gioco.
+Il package **Game** è dedicato alla gestione della logica delle vaire modalità di gioco all'interno dell'applicazione. 
+Rappresenta il nucleo del GameEngine, fornendo strutture e classi per implementare, gestire e monitorare le partite, i turni e i round.
+
+## Struttura e Ruolo
+Il package Game è organizzato in modo tale da consentire la creazione di diversi tipi di giochi, tutti basati su una logica comune e un'interfaccia coerente. Questo approccio facilita l'implementazione di nuovi giochi e la modifica di quelli esistenti senza influenzare il resto dell'applicazione.
+
+Il funzionamento ruota attorno al **GameController**, il cui obbiettivo è quello di gestire il ciclo di vita di una partita in modo fluido e coerente, garantendo un'esperienza di gioco bilanciata e coinvolgente per gli utenti. Il design modulare e integrabile del controller permette di estendere facilmente la logica a nuovi giochi, migliorando la flessibilità dell'architettura di gioco.
 
 
 ## Class Diagram:Game
