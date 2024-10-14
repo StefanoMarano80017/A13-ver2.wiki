@@ -10,7 +10,8 @@ L'obiettivo principale di ServiceManager è migliorare la scalabilità e la fles
 
 ## Caratteristiche Principali
 * **Gestione Unificata dei Servizi**: ServiceManager offre un'interfaccia comune per l'accesso a diversi servizi, riducendo la complessità del codice e migliorando la manutenzione.
-* Utilizzo di **RestTemplate**: Sfrutta RestTemplate, un componente fornito da Spring, per eseguire operazioni HTTP, garantendo efficienza e coerenza nelle comunicazioni di rete.
+* Utilizzo di **RestTemplate**: è una classe fornita da Spring che facilita la comunicazione con servizi web esterni, consentendo di effettuare chiamate HTTP come GET, POST, PUT, DELETE. È un client HTTP che gestisce in modo semplificato la comunicazione tra applicazioni, rendendo facile interagire con API RESTful.
+
 * **Chiamate HTTP Standardizzate**: Sono implementati metodi per gestire le richieste HTTP (GET, POST, PUT, DELETE), assicurando che tutte le comunicazioni con le API siano coerenti e standardizzate. Questi metodi facilitano l'invio dei parametri, l'invio di payload JSON e la gestione delle risposte.
 * Supporto per **Metodi Generici**: Permette la creazione di metodi generici per gestire vari tipi di richieste e risposte, in questo modo è possibile implementare operazioni REST su qualsiasi tipo definito dall'utente.
 * Integrazione con Componenti di Pagina: Si integra perfettamente con i componenti dell'interfaccia utente, assicurando che i dati siano gestiti in modo efficace e che l'esperienza dell'utente sia fluida.
@@ -88,13 +89,12 @@ System.out.println(result);
 
 ## Caso d'Uso: Registrazione di un nuovo servizio
 
-Per creare un nuovo servizio, lo sviluppatore deve definire una nuova classe che deriva **BaseService**, per poi registrarla all'interno di **ServiceManger**.
+Per creare un nuovo servizio, lo sviluppatore deve definire una nuova classe che deriva **BaseService**, per poi registrarla all'interno di **ServiceManger** tramite l'utizzo del metodo _registerService()_.
 
-### Come dovrà essere aggiornato il metodo ServiceManager:
-
-// Il seguente pezzo di codice si trova nel package Interfaces/ServiceManager.java 
+> Devo passare il restTemplate ad ogni servzio, poiché quest'ultimo è un singleton fornito da Spring, se non facessi così creerebbe tante istanze superflue. 
 
 ```
+   // Il seguente pezzo di codice si trova nel package Interfaces/ServiceManager.java 
    public ServiceManager(RestTemplate restTemplate) {
         this.logger = new ServiceManagerLogger();
         // Registrazione dinamica dei servizi
@@ -106,6 +106,3 @@ Per creare un nuovo servizio, lo sviluppatore deve definire una nuova classe che
         registerService("NewService", NewService.class, restTemplate);
     }
 ```
-**Note:** RestTemplate è una classe fornita da Spring che facilita la comunicazione con servizi web esterni, consentendo di effettuare chiamate HTTP come GET, POST, PUT, DELETE. È un client HTTP che gestisce in modo semplificato la comunicazione tra applicazioni, rendendo facile interagire con API RESTful.
-
-
