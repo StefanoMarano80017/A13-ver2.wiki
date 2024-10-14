@@ -1,4 +1,4 @@
-Il package **Component ** si occupa della gestione e organizzazione dei diversi componenti delle pagine web. Il suo scopo principale è separare la logica di business dai dati e dall'interfaccia utente, permettendo una gestione più modulare e manutenibile dell'applicazione.
+Il package **Component** si occupa della gestione e organizzazione dei diversi componenti delle pagine web. Il suo scopo principale è separare la logica di business dai dati e dall'interfaccia utente, permettendo una gestione più modulare e manutenibile dell'applicazione.
 
 ### Struttura e Ruolo
 Ogni componente all'interno del package Component rappresenta una parte della pagina, con responsabilità ben definite e facilmente estendibili. La logica di ciascun componente è separata dal rendering della vista, permettendo un'integrazione efficace con il sistema di templating (es. Thymeleaf).
