@@ -69,16 +69,16 @@ registerAction("newAction", new ServiceActionDefinition(
     String.class, Integer.class
 ));
 ```
+Una volta che l'azione è stata registrata e implementata, puoi invocarla attraverso il **ServiceManager**, 
+specificando il nome del servizio, il nome dell'azione e di seguito tutti i parametri necessari. 
 
-
-Una volta che l'azione è stata registrata e implementata, puoi invocarla attraverso il **ServiceManager**, specificando il nome del servizio e quello dell'azione.
-
+> Posso utilizzare questo esempio ovunque ne ho necessità, mi basta aver definito un istanza di ServiceManager.
 ```
-Object result = serviceManager.handleRequest("T1", "newAction", "testParam", 00);
+Object result = serviceManager.handleRequest("T1", "newAction", "testParam", 10);
 System.out.println(result);
 ```
-In questo esempio, il ServiceManager esegue la nuova azione _"newAction"_, registrata all'interno del servizio T1Service, utilizzando i parametri forniti.È anche possibile creare un'azione senza parametri. In tal caso, il metodo **registerAction()** sarà strutturato nel seguente modo:
 
+È anche possibile creare un'azione senza parametri, in tal caso, il metodo **registerAction()** sarà strutturato nel seguente modo:
 
 ```
         registerAction("newAction", new ServiceActionDefinition(
