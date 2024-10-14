@@ -3,7 +3,7 @@ Il package **Component** si occupa della gestione e organizzazione dei diversi c
 ## Struttura e Ruolo
 Ogni componente all'interno del package Component rappresenta una parte della pagina, con responsabilità ben definite e facilmente estendibili. La logica di ciascun componente è separata dal rendering della vista, permettendo un'integrazione efficace con il sistema di templating (es. Thymeleaf).
 
-**PageBuilder** è uno strumento progettato per semplificare la creazione e la gestione delle pagine web in un'applicazione Java Spring. Questa componente funge da ponte tra i vari componenti dell'interfaccia utente e i servizi backend, permettendo una costruzione dinamica e modulare delle pagine. Grazie alla sua architettura flessibile, PageBuilder consente agli sviluppatori di progettare esperienze utente interattive e reattive in modo efficiente.
+il **PageBuilder** è lo strumento principale, progettato per semplificare la creazione e la gestione delle pagine web in un'applicazione Java Spring. Questa componente funge da ponte tra i vari componenti dell'interfaccia utente e i servizi backend, permettendo una costruzione dinamica e modulare delle pagine. Grazie alla sua architettura flessibile, PageBuilder consente agli sviluppatori di progettare esperienze utente interattive e reattive in modo efficiente.
 
 ## Caratteristiche Principali
 * **Struttura Dinamica delle Pagine**: PageBuilder consente di assemblare pagine web in modo dinamico, permettendo l'aggiunta di componenti in base alle necessità della speficifica situazione in cui si trova la pagina.
@@ -20,9 +20,10 @@ L'obiettivo principale di PageBuilder è fornire un framework robusto e scalabil
 ![page](https://github.com/user-attachments/assets/259bed3b-d563-4ec1-bced-b7f27e623216)
 
 
-1.    **PageBuilder** è il fulcro del sistema di costruzione dinamica delle pagine .È stato progettato per combinare logic componets e object 
-       componets,consentendo un'elevata flessibilità e modularità.E'responsabile della gestione e del rendering delle pagine,
-       orchestrando l'esecuzione di vari componenti e gestendo eventuali errori che possono sorgere durante il processo.
+1.    **PageBuilder** è il fulcro del sistema di costruzione dinamica delle pagine. È stato progettato per combinare logic componets e object 
+       componets, rispettivamente dati e logica di business della pagina, consentendo un'elevata flessibilità e modularità.
+       Si occupa della gestione e del rendering delle pagine, orchestrando l'esecuzione di vari componenti e
+       gestendo eventuali errori che possono sorgere durante il processo.
 
 2.   **GenericObjectComponent** funge da classe base per la gestione degli oggetti destinati al modello della pagina.
        Inserimento dati nel modello ,sfruttando una mappa chiamata Model per contenere oggetti associati a chiavi 
