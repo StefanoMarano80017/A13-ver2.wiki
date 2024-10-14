@@ -1,3 +1,4 @@
+
 # Introduzione
 
 Questo Wiki illustra i concetti fondamentali del sistema di testing interattivo basato su microservizi su cui abbiamo lavorato.
@@ -18,4 +19,5 @@ evidenziando la suddivisione in moduli distinti.
 
 Attraverso l'attività di refactoring e l'implementazione di una maggiore modularità, l'architettura del sistema risulterà significativamente semplificata. L'integrazione tra il Task T5 (responsabile della gestione dell'avvio delle partite e della selezione dei parametri di gioco) e il Task T6 (che si occupa della logica dell'editor di test) permetterà di unificare questi due flussi operativi in una struttura coerente e più facile da gestire.
 
-![MODIFICHE](https://github.com/user-attachments/assets/888af6f4-e09e-429e-acf1-09764bb0e9fb)
+![Immagine WhatsApp 2024-10-14 ore 12 13 15_1046c9fa](https://github.com/user-attachments/assets/a6231b86-47a5-4e9d-8708-7752777d4c94)
+
